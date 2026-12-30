@@ -27,21 +27,21 @@ Status Text: This WebXR Gamepads Module is designed as a module to be implemente
 spec:infra;
     type:dfn; text:string
 spec:webxr-1;
-    type: dfn; text: change input source; for: XRSession
-    type: dfn; text: list of active xr input sources
-    type: dfn; text: viewer
-    type: dfn; text: xr device; for: XRSession
-    type: dfn; text: sensitive information
-    type: dfn; text: primary action
     type: dfn; text: xr animation frame
-    type: dfn; text: primary squeeze action
-    type: dfn; text: trusted ui
 </pre>
 
 <pre class="anchors">
 spec: WebXR Device API - Level 1; urlPrefix: https://www.w3.org/TR/webxr/#
     type: dfn; text: list of frame updates; for: XRSession; url: xrsession-list-of-frame-updates
     type: dfn; text: time; for: XRFrame; url: xrframe-time
+    type: dfn; text: viewer; url: viewer
+    type: dfn; text: XR device; for: XRSession; url: xrsession-xr-device
+    type: dfn; text: change input source; for: XRSession; url: xrsession-change-input-source
+    type: dfn; text: list of active XR input sources; url: list-of-active-xr-input-sources
+    type: dfn; text: primary action; url: primary-action
+    type: dfn; text: primary squeeze action; url: primary-squeeze-action
+    type: dfn; text: trusted UI; url: trusted-ui
+    type: dfn; text: sensitive information; url: sensitive-information
 spec: Gamepad; urlPrefix: https://www.w3.org/TR/gamepad/#
     type: interface; text: Gamepad; url: dom-gamepad
     type: interface; text: GamepadButton; url: dom-gamepadbutton
@@ -147,14 +147,14 @@ XR Devices often have additional controller hardware that allows users to intera
 
 WebXR Device API Integration {#webxr-device-api-integration}
 ============
-As defined in the <a href="https://www.w3.org/TR/webxr/">WebXR Device API API</a>, an {{XRInputSource}} represents an <dfn>XR input source</dfn>, which is any input mechanism which allows the user to perform targeted actions in the same virtual space as the [=viewer=]. Example [=XR input source=]s include, but are not limited to, handheld controllers, optically tracked hands, and gaze-based input methods that operate on the [=viewer=]'s pose.
+As defined in the <a href="https://www.w3.org/TR/webxr/">WebXR Device API</a>, an {{XRInputSource}} represents an <dfn>XR input source</dfn>, which is any input mechanism which allows the user to perform targeted actions in the same virtual space as the [=viewer=]. Example [=XR input source=]s include, but are not limited to, handheld controllers, optically tracked hands, and gaze-based input methods that operate on the [=viewer=]'s pose.
 
-This document outlines the behavior of an {{XRInputSource}} when it has button, trigger, thumbstick, or touchpad data to report. This is commonly a motion controller, but may also be headset with buttons, triggers, thumbsticks, or touchpads on the [=XRSession/XR device=].  As stated in the WebXR device API, input mechanisms which are not explicitly associated with the [=XRSession/XR Device=], such as traditional gamepads, MUST NOT be considered [=XR input source=]s.
+This document outlines the behavior of an {{XRInputSource}} when it has button, trigger, thumbstick, or touchpad data to report. This is commonly a motion controller, but may also be a headset with buttons, triggers, thumbsticks, or touchpads on the [=XRSession/XR device=].  As stated in the WebXR device API, input mechanisms which are not explicitly associated with the [=XRSession/XR Device=], such as traditional gamepads, MUST NOT be considered [=XR input source=]s.
 
 XRInputSource {#xrinputsource-interface}
 -------------
 
-Button, trigger, thumbstick, and touchpad data is reported though a {{Gamepad}} object exposed on the {{XRInputSource}} it is associated with.
+Button, trigger, thumbstick, and touchpad data is reported through a {{Gamepad}} object exposed on the {{XRInputSource}} it is associated with.
 
 <pre class="idl">
 partial interface XRInputSource {
@@ -162,7 +162,7 @@ partial interface XRInputSource {
 };
 </pre>
 
-The <dfn attribute for="XRInputSource">gamepad</dfn> attribute is a {{Gamepad}} that describes the state of any buttons and axes on the [=XR input source=]. If the [=XR input source=] does not have at least one of the following properties, the {{gamepad}} attribute MUST be <code>null</code>:
+The <dfn attribute for="XRInputSource">gamepad</dfn> attribute is a {{Gamepad}} that describes the state of any buttons and axes on the [=XR input source=]. If the [=XR input source=] does not have at least one of the following properties, the {{XRInputSource/gamepad}} attribute MUST be <code>null</code>:
 
  - A single button and a gripSpace
  - More than one button
@@ -181,7 +181,7 @@ To <dfn for=XRFrame>apply gamepad frame updates</dfn> for an {{XRFrame}} |frame|
     1. Update |gamepad| to reflect the gamepad data at |frame|'s [=XRFrame/time=].
 
 
-NOTE: This means that the {{XRInputSource/gamepad}} object is "live", and any internal state is to be updated in-place every frame. Furthermore, it doesn't work to save a reference to an {{XRInputSource}}'s {{gamepad}} on one frame and compare it to the same {{XRInputSource}}'s {{gamepad}} from a subsequent frame to test for state changes, because they will be the same object. Therefore developers that wish to compare input state from frame to frame should cache the state in question.
+NOTE: This means that the {{XRInputSource/gamepad}} object is "live", and any internal state is to be updated in-place every frame. Furthermore, it doesn't work to save a reference to an {{XRInputSource}}'s {{XRInputSource/gamepad}} on one frame and compare it to the same {{XRInputSource}}'s {{XRInputSource/gamepad}} from a subsequent frame to test for state changes, because they will be the same object. Therefore developers that wish to compare input state from frame to frame should cache the state in question.
 
 
 Gamepad API Integration {#gamepad-api-integration}
